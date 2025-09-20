@@ -105,9 +105,6 @@ const translations = {
     'newsletter.email': 'Your email address',
     'newsletter.cta': 'Subscribe',
     
-    // Case Studies
-    'caseStudies.title': 'Case Studies',
-    'caseStudies.subtitle': 'Proven results that drive business growth',
     
     // Certifications
     'certifications.title': 'Quality & Standards',
@@ -235,9 +232,6 @@ const translations = {
     'newsletter.email': 'Tu dirección de email',
     'newsletter.cta': 'Suscribirse',
     
-    // Case Studies
-    'caseStudies.title': 'Estudios de Caso',
-    'caseStudies.subtitle': 'Resultados probados que impulsan el crecimiento empresarial',
     
     // Certifications
     'certifications.title': 'Calidad y Estándares',
