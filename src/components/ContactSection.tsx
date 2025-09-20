@@ -1,6 +1,15 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const ContactSection = () => {
+  const { t } = useLanguage();
+  const [ref, inView] = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,24 +33,35 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-nodes">
+    <section id="contact" className="py-24 bg-aurora relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-6">
-        <div className="text-center space-y-6 mb-16">
+        <motion.div 
+          className="text-center space-y-6 mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+        >
           <h2 className="text-4xl lg:text-5xl font-poppins font-bold gradient-text">
-            Ready to design something that truly converts?
+            {t('contact.title')}
           </h2>
           <p className="text-xl font-lato text-foreground/80">
-            Tell us about your project and receive a proposal in 48h.
+            {t('contact.subtitle')}
           </p>
-        </div>
+        </motion.div>
 
         {/* Glass Form Panel */}
-        <div className="card-glass max-w-2xl mx-auto">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <motion.div 
+          ref={ref}
+          className="glass-3d glass-3d-hover max-w-2xl mx-auto depth-shadow"
+          initial={{ opacity: 0, y: 50, scale: 0.95 }}
+          animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <form onSubmit={handleSubmit} className="space-y-6 p-8">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label htmlFor="name" className="text-sm font-poppins font-medium text-foreground">
-                  Name *
+                  {t('contact.name')}
                 </label>
                 <input
                   type="text"
@@ -53,14 +73,14 @@ const ContactSection = () => {
                   className="w-full px-4 py-3 bg-abyss-blue/20 border border-border rounded-xl 
                            font-lato text-foreground placeholder-muted-foreground
                            focus:outline-none focus:ring-2 focus:ring-neon-sky focus:border-neon-sky
-                           transition-all duration-300"
+                           transition-all duration-300 glass"
                   placeholder="Your full name"
                 />
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-poppins font-medium text-foreground">
-                  Email *
+                  {t('contact.email')}
                 </label>
                 <input
                   type="email"
@@ -72,7 +92,7 @@ const ContactSection = () => {
                   className="w-full px-4 py-3 bg-abyss-blue/20 border border-border rounded-xl 
                            font-lato text-foreground placeholder-muted-foreground
                            focus:outline-none focus:ring-2 focus:ring-neon-sky focus:border-neon-sky
-                           transition-all duration-300"
+                           transition-all duration-300 glass"
                   placeholder="your@email.com"
                 />
               </div>
@@ -80,7 +100,7 @@ const ContactSection = () => {
 
             <div className="space-y-2">
               <label htmlFor="company" className="text-sm font-poppins font-medium text-foreground">
-                Company
+                {t('contact.company')}
               </label>
               <input
                 type="text"
@@ -91,14 +111,14 @@ const ContactSection = () => {
                 className="w-full px-4 py-3 bg-abyss-blue/20 border border-border rounded-xl 
                          font-lato text-foreground placeholder-muted-foreground
                          focus:outline-none focus:ring-2 focus:ring-neon-sky focus:border-neon-sky
-                         transition-all duration-300"
+                         transition-all duration-300 glass"
                 placeholder="Company name (optional)"
               />
             </div>
 
             <div className="space-y-2">
               <label htmlFor="projectNeeds" className="text-sm font-poppins font-medium text-foreground">
-                Project Needs *
+                {t('contact.project')}
               </label>
               <textarea
                 id="projectNeeds"
@@ -110,7 +130,7 @@ const ContactSection = () => {
                 className="w-full px-4 py-3 bg-abyss-blue/20 border border-border rounded-xl 
                          font-lato text-foreground placeholder-muted-foreground
                          focus:outline-none focus:ring-2 focus:ring-neon-sky focus:border-neon-sky
-                         transition-all duration-300 resize-vertical"
+                         transition-all duration-300 resize-vertical glass"
                 placeholder="Tell us about your project goals, timeline, and budget range..."
               />
             </div>
@@ -126,26 +146,26 @@ const ContactSection = () => {
                          focus:ring-neon-sky focus:ring-2"
               />
               <label htmlFor="nda" className="text-sm font-lato text-muted-foreground">
-                I would like to sign an NDA before discussing project details
+                {t('contact.nda')}
               </label>
             </div>
 
             <button
               type="submit"
-              className="w-full btn-hero group text-center"
+              className="w-full btn-hero group text-center glass-3d-hover"
             >
-              <span>Send Brief</span>
+              <span>{t('contact.submit')}</span>
               <span className="ml-2 group-hover:wiggle">→</span>
             </button>
           </form>
 
           {/* Typography Note */}
-          <div className="mt-8 pt-6 border-t border-border/30 text-center">
+          <div className="mt-8 pt-6 border-t border-border/30 text-center px-8 pb-8">
             <p className="text-sm font-lato text-muted-foreground">
-              Poppins for titles · Lato for text
+              {t('contact.note')}
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

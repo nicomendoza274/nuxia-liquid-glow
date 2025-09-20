@@ -82,10 +82,50 @@ export default {
             height: "0",
           },
         },
+        "aurora-flow": {
+          "0%, 100%": { transform: "translateX(-10%) translateY(-5%) rotate(0deg)" },
+          "25%": { transform: "translateX(5%) translateY(-10%) rotate(90deg)" },
+          "50%": { transform: "translateX(10%) translateY(5%) rotate(180deg)" },
+          "75%": { transform: "translateX(-5%) translateY(10%) rotate(270deg)" },
+        },
+        "aurora-flow-2": {
+          "0%, 100%": { transform: "translateX(5%) translateY(10%) rotate(45deg)" },
+          "25%": { transform: "translateX(-10%) translateY(5%) rotate(135deg)" },
+          "50%": { transform: "translateX(-5%) translateY(-10%) rotate(225deg)" },
+          "75%": { transform: "translateX(10%) translateY(-5%) rotate(315deg)" },
+        },
+        "float-3d": {
+          "0%, 100%": { transform: "translateY(0px) rotateX(0deg) rotateY(0deg)" },
+          "25%": { transform: "translateY(-10px) rotateX(2deg) rotateY(1deg)" },
+          "50%": { transform: "translateY(-5px) rotateX(0deg) rotateY(2deg)" },
+          "75%": { transform: "translateY(-15px) rotateX(-1deg) rotateY(-1deg)" },
+        },
+        "morph-3d": {
+          "0%, 100%": { 
+            borderRadius: "60% 40% 30% 70% / 60% 30% 70% 40%",
+            transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)"
+          },
+          "25%": { 
+            borderRadius: "30% 60% 70% 40% / 50% 60% 30% 60%",
+            transform: "perspective(1000px) rotateX(5deg) rotateY(15deg) rotateZ(2deg)"
+          },
+          "50%": { 
+            borderRadius: "50% 60% 30% 60% / 30% 60% 70% 40%",
+            transform: "perspective(1000px) rotateX(-3deg) rotateY(30deg) rotateZ(-1deg)"
+          },
+          "75%": { 
+            borderRadius: "60% 40% 60% 30% / 60% 30% 60% 40%",
+            transform: "perspective(1000px) rotateX(2deg) rotateY(45deg) rotateZ(3deg)"
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "aurora-flow": "aurora-flow 25s ease-in-out infinite",
+        "aurora-flow-2": "aurora-flow-2 30s ease-in-out infinite reverse",
+        "float-3d": "float-3d 6s ease-in-out infinite",
+        "morph-3d": "morph-3d 8s ease-in-out infinite",
       },
     },
   },

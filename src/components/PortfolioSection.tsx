@@ -1,4 +1,14 @@
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { useLanguage } from '@/contexts/LanguageContext';
+
 const PortfolioSection = () => {
+  const { t } = useLanguage();
+  const [ref, inView] = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+
   const projects = [
     {
       category: "Fintech",
@@ -6,13 +16,13 @@ const PortfolioSection = () => {
       description: "Complete UX redesign with 40% conversion lift",
     },
     {
-      category: "E-commerce",
+      category: "E-commerce", 
       name: "AI Shopping Assistant",
       description: "Voice-powered interface with liquid glass UI",
     },
     {
       category: "Analytics",
-      name: "Real-time Dashboard",
+      name: "Real-time Dashboard", 
       description: "Data visualization with organic motion design",
     },
     {
@@ -32,29 +42,62 @@ const PortfolioSection = () => {
     },
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50, scale: 0.9 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.6
+      }
+    }
+  };
+
   return (
-    <section id="work" className="py-24 bg-gradient-to-b from-deep-space to-abyss-blue">
+    <section id="work" className="py-24 bg-aurora relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center space-y-6 mb-16">
+        <motion.div 
+          className="text-center space-y-6 mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+        >
           <h2 className="text-4xl lg:text-5xl font-poppins font-bold gradient-text">
-            Recent Work
+            {t('portfolio.title')}
           </h2>
           <p className="text-xl font-lato text-foreground/80 max-w-3xl mx-auto">
-            Design systems, dashboards, fintech, and e-commerce. Each card reacts dynamically on hover.
+            {t('portfolio.subtitle')}
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div 
+          ref={ref}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          variants={containerVariants}
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+        >
           {projects.map((project, index) => (
-            <div
+            <motion.div
               key={index}
-              className="card-glass group cursor-pointer relative overflow-hidden"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="glass-3d glass-3d-hover group cursor-pointer relative overflow-hidden tilt-hover depth-shadow-hover"
+              variants={itemVariants}
             >
               {/* Gradient Background that shifts on hover */}
               <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/10 to-magenta-spark/10 opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
               
-              <div className="relative z-10 space-y-4">
+              <div className="relative z-10 space-y-4 p-6">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-poppins font-medium text-aqua-pulse bg-aqua-pulse/10 px-3 py-1 rounded-full">
                     {project.category}
@@ -74,13 +117,13 @@ const PortfolioSection = () => {
                 
                 <div className="pt-4">
                   <span className="text-sm font-lato text-neon-sky group-hover:gradient-text transition-all duration-300">
-                    View Case Study →
+                    {t('portfolio.view')}
                   </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
