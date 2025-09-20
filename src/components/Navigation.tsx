@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import ThemeToggle from './ThemeToggle';
+import LanguageToggle from './LanguageToggle';
 
 const Navigation = () => {
+  const { t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -13,7 +17,7 @@ const Navigation = () => {
   }, []);
 
   return (
-    <nav className={`nav-glass ${isScrolled ? 'py-2 backdrop-blur-md bg-abyss-blue/20' : 'py-4 bg-abyss-blue/10'}`}>
+    <nav className={`nav-glass ${isScrolled ? 'py-2 backdrop-blur-md bg-card/60' : 'py-4 bg-card/30'}`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center space-x-2">
@@ -25,24 +29,28 @@ const Navigation = () => {
         {/* Navigation Links */}
         <div className="hidden md:flex items-center space-x-8">
           <a href="#work" className="font-lato hover:text-neon-sky transition-colors duration-300">
-            Work
+            {t('nav.work')}
           </a>
           <a href="#services" className="font-lato hover:text-neon-sky transition-colors duration-300">
-            Services
+            {t('nav.services')}
           </a>
           <a href="#why-nuxia" className="font-lato hover:text-neon-sky transition-colors duration-300">
-            Why NUXIA
+            {t('nav.why')}
           </a>
           <a href="#contact" className="font-lato hover:text-neon-sky transition-colors duration-300">
-            Contact
+            {t('nav.contact')}
           </a>
         </div>
 
-        {/* CTA Button */}
-        <button className="btn-hero">
-          <span>Let's Talk</span>
-          <span className="ml-2 wiggle">→</span>
-        </button>
+        {/* Controls */}
+        <div className="flex items-center space-x-3">
+          <ThemeToggle />
+          <LanguageToggle />
+          <button className="btn-hero animated-gradient-border">
+            <span>{t('nav.talk')}</span>
+            <span className="ml-2 wiggle">→</span>
+          </button>
+        </div>
       </div>
     </nav>
   );
