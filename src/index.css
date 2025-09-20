@@ -2,57 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* NUXIA Design System - Futuristic liquid glass aesthetic with neon gradients */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
+    /* NUXIA Brand Colors */
+    --deep-space: 229 71% 13%;        /* #090F37 - Primary dark background */
+    --abyss-blue: 210 100% 24%;       /* #003779 - Secondary deep blue */
+    --neon-sky: 202 80% 46%;          /* #1497D1 - Bright neon cyan/blue */
+    --aqua-pulse: 190 83% 54%;        /* #23D8EE - Electric aqua */
+    --magenta-spark: 324 100% 59%;    /* #FF2E88 - Vibrant magenta accent */
+    
+    /* Base System */
+    --background: var(--deep-space);
+    --foreground: 210 40% 98%;
+    
+    --card: var(--deep-space);
+    --card-foreground: 210 40% 98%;
+    
+    --popover: var(--abyss-blue);
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: var(--neon-sky);
+    --primary-foreground: var(--deep-space);
+    
+    --secondary: var(--abyss-blue);
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: var(--aqua-pulse);
+    --accent-foreground: var(--deep-space);
+    
+    --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: var(--neon-sky);
+    
+    --radius: 1rem;
+    
+    /* NUXIA Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--magenta-spark)) 0%, hsl(var(--aqua-pulse)) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(var(--neon-sky) / 0.1) 0%, hsl(var(--aqua-pulse) / 0.05) 100%);
+    --gradient-border: linear-gradient(135deg, hsl(var(--neon-sky)) 0%, hsl(var(--magenta-spark)) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--deep-space)) 0%, hsl(var(--abyss-blue)) 100%);
+    
+    /* Glass Morphism Effects */
+    --glass-bg: hsl(var(--abyss-blue) / 0.1);
+    --glass-border: hsl(var(--neon-sky) / 0.2);
+    --glass-blur: blur(20px);
+    
+    /* Animation Variables */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Typography Scale */
+    --text-hero: 4.5rem;
+    --text-xl: 2.5rem;
+    --text-lg: 1.5rem;
+    --text-base: 1rem;
   }
 
   .dark {
@@ -100,6 +111,126 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-lato overflow-x-hidden;
   }
+  
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins font-semibold;
+  }
+}
+
+@layer utilities {
+  /* Glass Morphism Components */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .glass-hover {
+    transition: var(--transition-smooth);
+  }
+  
+  .glass-hover:hover {
+    background: hsl(var(--neon-sky) / 0.15);
+    border-color: hsl(var(--neon-sky) / 0.4);
+    box-shadow: 0 8px 32px hsl(var(--neon-sky) / 0.3);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-border);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Neon Glow Effects */
+  .neon-glow {
+    box-shadow: 0 0 20px hsl(var(--neon-sky) / 0.5);
+  }
+  
+  .magenta-glow {
+    box-shadow: 0 0 30px hsl(var(--magenta-spark) / 0.4);
+  }
+  
+  /* Custom Backgrounds */
+  .bg-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .bg-glass {
+    background: var(--gradient-glass);
+  }
+  
+  .bg-nodes {
+    background-image: 
+      radial-gradient(circle at 20% 80%, hsl(var(--neon-sky) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(var(--magenta-spark) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, hsl(var(--aqua-pulse) / 0.1) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  /* Button Variants */
+  .btn-hero {
+    @apply glass glass-hover rounded-2xl px-8 py-4 font-poppins font-medium;
+    @apply bg-gradient-to-r from-neon-sky to-aqua-pulse text-deep-space;
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+  
+  .btn-ghost {
+    @apply glass glass-hover rounded-2xl px-8 py-4 font-poppins font-medium;
+    @apply border-2 border-neon-sky/30 text-foreground;
+    @apply hover:border-neon-sky hover:text-neon-sky;
+  }
+  
+  /* Card Components */
+  .card-glass {
+    @apply glass glass-hover rounded-3xl p-6;
+    @apply transition-all duration-500;
+  }
+  
+  .card-glass:hover {
+    @apply translate-y-[-4px];
+  }
+  
+  /* Navigation */
+  .nav-glass {
+    @apply glass fixed top-0 w-full z-50 px-6 py-4;
+    @apply transition-all duration-300;
+  }
+  
+  /* Animated Elements */
+  .wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+  }
+  
+  .pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+  
+  .morph {
+    animation: morph 8s ease-in-out infinite;
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(2px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+  75% { border-radius: 60% 40% 60% 30% / 60% 30% 60% 40%; }
 }

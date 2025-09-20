@@ -1,13 +1,27 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Navigation from '@/components/Navigation';
+import HeroSection from '@/components/HeroSection';
+import PortfolioSection from '@/components/PortfolioSection';
+import ServicesSection from '@/components/ServicesSection';
+import WhyChooseSection from '@/components/WhyChooseSection';
+import ContactSection from '@/components/ContactSection';
+import Footer from '@/components/Footer';
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <main className="relative overflow-hidden">
+      <Navigation />
+      <HeroSection />
+      <PortfolioSection />
+      <ServicesSection />
+      <WhyChooseSection />
+      <ContactSection />
+      <Footer />
+      
+      {/* Global Background Overlay */}
+      <div className="fixed inset-0 pointer-events-none z-[-1]">
+        <div className="absolute inset-0 bg-gradient-to-br from-deep-space via-abyss-blue/30 to-deep-space"></div>
       </div>
-    </div>
+    </main>
   );
 };
 
