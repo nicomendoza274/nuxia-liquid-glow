@@ -137,9 +137,9 @@ const HeroSection = () => {
             </div>
           </div>
             
-            {/* Morphing Blob Background - Remove image, keep placeholder */}
+            {/* Morphing Blob Background */}
             <div 
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-30 animate-morph-3d z-10 bg-gradient-to-br from-magenta-spark/30 to-aqua-pulse/30 rounded-full flex items-center justify-center"
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-30 animate-morph-3d z-10 bg-gradient-to-br from-neon-sky/30 to-aqua-pulse/40 rounded-full flex items-center justify-center"
             >
               <span className="text-sm font-poppins font-medium text-foreground/50">
                 Background Blob

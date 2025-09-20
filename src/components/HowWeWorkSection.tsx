@@ -49,7 +49,7 @@ const HowWeWorkSection = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-center space-y-6"
           >
-            <h2 className="text-4xl lg:text-5xl font-poppins font-bold gradient-text">
+            <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-foreground">
               {t('how.title')}
             </h2>
           </motion.div>
@@ -60,7 +60,7 @@ const HowWeWorkSection = () => {
               initial={{ scaleX: 0 }}
               animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
               transition={{ duration: 1.5, delay: 0.5 }}
-              className="absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-neon-sky via-aqua-pulse to-magenta-spark origin-left hidden lg:block"
+              className="absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-neon-sky via-aqua-pulse to-neon-sky origin-left hidden lg:block"
               style={{ top: '4rem' }}
             />
 
@@ -81,7 +81,7 @@ const HowWeWorkSection = () => {
                     </div>
 
                     {/* Icon */}
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-sky/20 to-magenta-spark/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-sky/20 to-aqua-pulse/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
                       <Icon className="w-8 h-8 text-neon-sky" strokeWidth={1.5} />
                     </div>
 
@@ -96,7 +96,7 @@ const HowWeWorkSection = () => {
                     </div>
 
                     {/* Glow effect on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/10 to-magenta-spark/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-sm" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/10 to-aqua-pulse/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-sm" />
                   </motion.div>
                 );
               })}

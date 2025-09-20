@@ -105,6 +105,14 @@ const translations = {
     'newsletter.email': 'Your email address',
     'newsletter.cta': 'Subscribe',
     
+    // Case Studies
+    'caseStudies.title': 'Case Studies',
+    'caseStudies.subtitle': 'Proven results that drive business growth',
+    
+    // Certifications
+    'certifications.title': 'Quality & Standards',
+    'certifications.subtitle': 'Certified excellence in design and development',
+    
     // How We Work
     'how.title': 'How We Work',
     'how.research': 'Research',
@@ -226,6 +234,14 @@ const translations = {
     'newsletter.subtitle': 'Recibe insights de UX y casos de estudio mensualmente.',
     'newsletter.email': 'Tu dirección de email',
     'newsletter.cta': 'Suscribirse',
+    
+    // Case Studies
+    'caseStudies.title': 'Estudios de Caso',
+    'caseStudies.subtitle': 'Resultados probados que impulsan el crecimiento empresarial',
+    
+    // Certifications
+    'certifications.title': 'Calidad y Estándares',
+    'certifications.subtitle': 'Excelencia certificada en diseño y desarrollo',
     
     // How We Work
     'how.title': 'Cómo Trabajamos',

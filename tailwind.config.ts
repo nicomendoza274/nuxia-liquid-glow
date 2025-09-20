@@ -118,6 +118,10 @@ export default {
             transform: "perspective(1000px) rotateX(2deg) rotateY(45deg) rotateZ(3deg)"
           },
         },
+        "scroll-x": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-100%)" }
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -126,6 +130,7 @@ export default {
         "aurora-flow-2": "aurora-flow-2 30s ease-in-out infinite reverse",
         "float-3d": "float-3d 6s ease-in-out infinite",
         "morph-3d": "morph-3d 8s ease-in-out infinite",
+        "scroll-infinite": "scroll-x 30s linear infinite",
       },
     },
   },

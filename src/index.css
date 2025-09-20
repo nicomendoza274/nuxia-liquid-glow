@@ -45,13 +45,13 @@
     --radius: 1rem;
     
 /* NUXIA Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--magenta-spark)) 0%, hsl(var(--aqua-pulse)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--neon-sky)) 0%, hsl(var(--aqua-pulse)) 100%);
     --gradient-glass: linear-gradient(135deg, hsl(var(--neon-sky) / 0.1) 0%, hsl(var(--aqua-pulse) / 0.05) 100%);
-    --gradient-border: linear-gradient(135deg, hsl(var(--neon-sky)) 0%, hsl(var(--magenta-spark)) 100%);
+    --gradient-border: linear-gradient(135deg, hsl(var(--neon-sky)) 0%, hsl(var(--aqua-pulse)) 100%);
     --gradient-subtle: linear-gradient(180deg, hsl(var(--deep-space)) 0%, hsl(var(--abyss-blue)) 100%);
     
     /* Aurora Borealis Gradients */
-    --aurora-1: radial-gradient(ellipse 800px 600px at 20% 20%, hsl(var(--magenta-spark) / 0.3) 0%, transparent 50%);
+    --aurora-1: radial-gradient(ellipse 800px 600px at 20% 20%, hsl(var(--magenta-spark) / 0.2) 0%, transparent 50%);
     --aurora-2: radial-gradient(ellipse 600px 800px at 80% 30%, hsl(var(--neon-sky) / 0.4) 0%, transparent 50%);
     --aurora-3: radial-gradient(ellipse 700px 500px at 40% 80%, hsl(var(--aqua-pulse) / 0.3) 0%, transparent 50%);
     --aurora-4: radial-gradient(ellipse 900px 700px at 70% 70%, hsl(var(--abyss-blue) / 0.2) 0%, transparent 50%);

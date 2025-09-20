@@ -57,7 +57,7 @@ const TestimonialsSection = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-center space-y-6"
           >
-            <h2 className="text-4xl lg:text-5xl font-poppins font-bold gradient-text">
+            <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-foreground">
               {t('testimonials.title')}
             </h2>
           </motion.div>
@@ -72,7 +72,7 @@ const TestimonialsSection = () => {
                 className="card-glass group cursor-pointer relative overflow-hidden"
               >
                 {/* Gradient background that shifts on hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/5 to-magenta-spark/5 opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/5 to-aqua-pulse/5 opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 <div className="relative z-10 space-y-6">
                   <Quote className="w-8 h-8 text-neon-sky opacity-60" />

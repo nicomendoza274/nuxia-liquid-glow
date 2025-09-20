@@ -80,7 +80,7 @@ const ServicesSection = () => {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl lg:text-5xl font-poppins font-bold gradient-text">
+          <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-foreground">
             {t('services.title')}
           </h2>
           <p className="text-xl font-lato text-foreground/80 max-w-3xl mx-auto">
@@ -104,7 +104,7 @@ const ServicesSection = () => {
                 variants={itemVariants}
               >
                 {/* Gradient border that glows on hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/20 to-magenta-spark/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
+                <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/20 to-aqua-pulse/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
                 
                 <div className="relative z-10 space-y-6 p-6">
                   <div className="flex items-center space-x-4">

@@ -102,7 +102,7 @@ const PortfolioSection = () => {
               </div>
 
               {/* Gradient Background that shifts on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/10 to-magenta-spark/10 opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/10 to-aqua-pulse/10 opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
               
               <div className="relative z-10 space-y-4 p-6">
                 <div className="flex items-center justify-between">

@@ -88,7 +88,7 @@ const PricingSection = () => {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="text-4xl lg:text-5xl font-poppins font-bold gradient-text">
+          <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-foreground">
             {t('pricing.title')}
           </h2>
           <p className="text-xl font-lato text-foreground/80 max-w-3xl mx-auto">

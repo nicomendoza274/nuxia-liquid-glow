@@ -123,7 +123,7 @@ const WhyChooseSection = () => {
             <div className="glass-3d glass-3d-hover p-12 rounded-3xl depth-shadow relative overflow-hidden float-3d">
               {/* Morphing Blob - Remove image, keep placeholder */}
               <div 
-                className="w-80 h-80 animate-morph-3d relative z-10 bg-gradient-to-br from-neon-sky/40 to-magenta-spark/40 rounded-full flex items-center justify-center"
+                className="w-80 h-80 animate-morph-3d relative z-10 bg-gradient-to-br from-neon-sky/40 to-aqua-pulse/50 rounded-full flex items-center justify-center"
               >
                 <span className="text-lg font-poppins font-medium text-foreground">
                   3D Blob Animation
