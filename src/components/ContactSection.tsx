@@ -1,7 +1,8 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 
 const ContactSection = () => {
   const { t } = useLanguage();
@@ -14,9 +15,19 @@ const ContactSection = () => {
     name: '',
     email: '',
     company: '',
+    projectType: '',
     projectNeeds: '',
     nda: false,
   });
+
+  const projectTypes = [
+    'Design System',
+    'MVP UX/UI',
+    'UX Redesign',
+    'Brand + Product',
+    'Retainer Support',
+    'AI Applied'
+  ];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,7 +35,7 @@ const ContactSection = () => {
     console.log('Form submitted:', formData);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -52,7 +63,7 @@ const ContactSection = () => {
         {/* Glass Form Panel */}
         <motion.div 
           ref={ref}
-          className="glass-3d glass-3d-hover max-w-2xl mx-auto depth-shadow"
+          className="glass-3d glass-3d-hover max-w-2xl mx-auto depth-shadow space-y-8"
           initial={{ opacity: 0, y: 50, scale: 0.95 }}
           animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -117,6 +128,27 @@ const ContactSection = () => {
             </div>
 
             <div className="space-y-2">
+              <label htmlFor="projectType" className="text-sm font-poppins font-medium text-foreground">
+                Project Type
+              </label>
+              <select
+                id="projectType"
+                name="projectType"
+                value={formData.projectType}
+                onChange={handleChange}
+                className="w-full px-4 py-3 bg-abyss-blue/20 border border-border rounded-xl 
+                         font-lato text-foreground
+                         focus:outline-none focus:ring-2 focus:ring-neon-sky focus:border-neon-sky
+                         transition-all duration-300 glass"
+              >
+                <option value="">Select project type</option>
+                {projectTypes.map((type) => (
+                  <option key={type} value={type}>{type}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-2">
               <label htmlFor="projectNeeds" className="text-sm font-poppins font-medium text-foreground">
                 {t('contact.project')}
               </label>
@@ -159,11 +191,35 @@ const ContactSection = () => {
             </button>
           </form>
 
-          {/* Typography Note */}
-          <div className="mt-8 pt-6 border-t border-border/30 text-center px-8 pb-8">
-            <p className="text-sm font-lato text-muted-foreground">
-              {t('contact.note')}
-            </p>
+          {/* Quick Contact Links */}
+          <div className="p-8 pt-0">
+            <div className="flex justify-center space-x-6 mb-6">
+              <a 
+                href={`mailto:${t('contact.email.direct')}`}
+                className="glass-3d-hover px-4 py-2 rounded-xl font-lato text-sm text-neon-sky hover:text-aqua-pulse transition-colors duration-300"
+              >
+                {t('contact.email.direct')}
+              </a>
+              <a 
+                href="#"
+                className="glass-3d-hover px-4 py-2 rounded-xl font-lato text-sm text-neon-sky hover:text-aqua-pulse transition-colors duration-300"
+              >
+                {t('contact.linkedin')}
+              </a>
+              <a 
+                href="#"
+                className="glass-3d-hover px-4 py-2 rounded-xl font-lato text-sm text-neon-sky hover:text-aqua-pulse transition-colors duration-300"
+              >
+                {t('contact.whatsapp')}
+              </a>
+            </div>
+
+            {/* Typography Note */}
+            <div className="text-center border-t border-border/30 pt-6">
+              <p className="text-sm font-lato text-muted-foreground">
+                {t('contact.note')}
+              </p>
+            </div>
           </div>
         </motion.div>
       </div>

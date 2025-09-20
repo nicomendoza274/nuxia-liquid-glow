@@ -126,28 +126,25 @@ const HeroSection = () => {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1, delay: 1 }}
           >
-            <div className="relative z-20 float-3d">
-              <div className="glass-3d glass-3d-hover p-8 rounded-3xl depth-shadow">
-                <img
-                  src={heroPhone}
-                  alt="Futuristic phone interface with glowing UI"
-                  className="w-full h-auto rounded-2xl"
-                />
+          <div className="relative z-20 float-3d">
+            <div className="glass-3d glass-3d-hover p-8 rounded-3xl depth-shadow">
+              {/* Image Placeholder */}
+              <div className="w-full h-80 bg-gradient-to-br from-neon-sky/20 to-aqua-pulse/20 rounded-2xl glass flex items-center justify-center">
+                <span className="text-lg font-poppins font-medium text-neon-sky">
+                  Device Mockup Placeholder
+                </span>
               </div>
             </div>
+          </div>
             
-            {/* Morphing Blob Background */}
+            {/* Morphing Blob Background - Remove image, keep placeholder */}
             <div 
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-30 animate-morph-3d z-10"
-              style={{
-                background: `linear-gradient(135deg, hsl(var(--magenta-spark) / 0.6), hsl(var(--aqua-pulse) / 0.6))`,
-                backgroundImage: `url(${heroBlob})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundBlendMode: 'overlay',
-                filter: 'blur(2px)',
-              }}
-            />
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-30 animate-morph-3d z-10 bg-gradient-to-br from-magenta-spark/30 to-aqua-pulse/30 rounded-full flex items-center justify-center"
+            >
+              <span className="text-sm font-poppins font-medium text-foreground/50">
+                Background Blob
+              </span>
+            </div>
           </motion.div>
         </motion.div>
       </div>

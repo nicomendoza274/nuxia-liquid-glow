@@ -121,17 +121,14 @@ const WhyChooseSection = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <div className="glass-3d glass-3d-hover p-12 rounded-3xl depth-shadow relative overflow-hidden float-3d">
-              {/* Morphing Blob */}
+              {/* Morphing Blob - Remove image, keep placeholder */}
               <div 
-                className="w-80 h-80 animate-morph-3d relative z-10"
-                style={{
-                  background: `linear-gradient(135deg, hsl(var(--neon-sky) / 0.8), hsl(var(--magenta-spark) / 0.8))`,
-                  backgroundImage: `url(${heroBlob})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  backgroundBlendMode: 'overlay',
-                }}
-              />
+                className="w-80 h-80 animate-morph-3d relative z-10 bg-gradient-to-br from-neon-sky/40 to-magenta-spark/40 rounded-full flex items-center justify-center"
+              >
+                <span className="text-lg font-poppins font-medium text-foreground">
+                  3D Blob Animation
+                </span>
+              </div>
               
               {/* Glass Frame Overlay */}
               <div className="absolute inset-4 border-2 border-aqua-pulse/30 rounded-3xl" />

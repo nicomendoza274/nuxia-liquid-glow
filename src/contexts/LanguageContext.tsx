@@ -14,6 +14,8 @@ const translations = {
     'nav.work': 'Work',
     'nav.services': 'Services',
     'nav.why': 'Why NUXIA',
+    'nav.pricing': 'Pricing',
+    'nav.faq': 'FAQ',
     'nav.contact': 'Contact',
     'nav.talk': "Let's Talk",
     
@@ -34,9 +36,6 @@ const translations = {
     
     // Brands
     'brands.title': 'Trusted by leading brands',
-    
-    // Testimonials
-    'testimonials.title': 'What our clients say',
     
     // Services
     'services.title': 'Our Services',
@@ -64,6 +63,48 @@ const translations = {
     'why.performance': '>90 Lighthouse',
     'why.caption': 'Liquid glass · Subtle motion · Organic–tech shapes',
     
+    // Pricing
+    'pricing.title': 'Transparent Pricing',
+    'pricing.subtitle': 'Choose the package that fits your project needs.',
+    'pricing.starter.title': 'Starter',
+    'pricing.starter.price': '$2,500',
+    'pricing.starter.desc': 'Perfect for small projects and MVP validation.',
+    'pricing.professional.title': 'Professional',
+    'pricing.professional.price': '$5,500',
+    'pricing.professional.desc': 'Most popular package for growing companies.',
+    'pricing.professional.badge': 'Most Popular',
+    'pricing.enterprise.title': 'Enterprise',
+    'pricing.enterprise.price': '$12,000',
+    'pricing.enterprise.desc': 'Complete solution for large organizations.',
+    'pricing.cta': 'Get Started',
+    
+    // FAQ
+    'faq.title': 'Frequently Asked Questions',
+    'faq.subtitle': 'Everything you need to know about working with NUXIA.',
+    
+    // Timeline
+    'timeline.title': 'How We Work',
+    'timeline.subtitle': 'Our proven process for delivering exceptional results.',
+    'timeline.discovery': 'Discovery',
+    'timeline.prototype': 'Prototype',
+    'timeline.development': 'Development',
+    'timeline.launch': 'Launch',
+    'timeline.support': 'Support',
+    
+    // Testimonials
+    'testimonials.title': 'What our clients say',
+    'testimonials.subtitle': 'Real feedback from companies we\'ve helped grow.',
+    
+    // Team
+    'team.title': 'Meet the Team',
+    'team.subtitle': 'The experts behind your next digital success.',
+    
+    // Newsletter
+    'newsletter.title': 'Stay Updated',
+    'newsletter.subtitle': 'Get UX insights and case studies monthly.',
+    'newsletter.email': 'Your email address',
+    'newsletter.cta': 'Subscribe',
+    
     // How We Work
     'how.title': 'How We Work',
     'how.research': 'Research',
@@ -81,15 +122,22 @@ const translations = {
     'contact.nda': 'I would like to sign an NDA before discussing project details',
     'contact.submit': 'Send Brief →',
     'contact.note': 'Poppins for titles · Lato for text',
+    'contact.whatsapp': 'WhatsApp',
+    'contact.linkedin': 'LinkedIn',
+    'contact.email.direct': 'hello@nuxia.design',
     
     // Footer
     'footer.copyright': '© 2024 NUXIA · Design, AI & Dev',
+    'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Terms of Service',
   },
   es: {
     // Navigation
     'nav.work': 'Trabajos',
     'nav.services': 'Servicios',
     'nav.why': 'Por qué NUXIA',
+    'nav.pricing': 'Precios',
+    'nav.faq': 'FAQ',
     'nav.contact': 'Contacto',
     'nav.talk': 'Hablemos',
     
@@ -110,9 +158,6 @@ const translations = {
     
     // Brands
     'brands.title': 'Confianza de marcas líderes',
-    
-    // Testimonials
-    'testimonials.title': 'Lo que dicen nuestros clientes',
     
     // Services
     'services.title': 'Nuestros Servicios',
@@ -140,6 +185,48 @@ const translations = {
     'why.performance': '>90 Lighthouse',
     'why.caption': 'Cristal líquido · Movimiento sutil · Formas orgánico-tech',
     
+    // Pricing
+    'pricing.title': 'Precios Transparentes',
+    'pricing.subtitle': 'Elige el paquete que mejor se adapte a las necesidades de tu proyecto.',
+    'pricing.starter.title': 'Iniciador',
+    'pricing.starter.price': '$2,500',
+    'pricing.starter.desc': 'Perfecto para proyectos pequeños y validación de MVP.',
+    'pricing.professional.title': 'Profesional',
+    'pricing.professional.price': '$5,500',
+    'pricing.professional.desc': 'Paquete más popular para empresas en crecimiento.',
+    'pricing.professional.badge': 'Más Popular',
+    'pricing.enterprise.title': 'Empresarial',
+    'pricing.enterprise.price': '$12,000',
+    'pricing.enterprise.desc': 'Solución completa para grandes organizaciones.',
+    'pricing.cta': 'Comenzar',
+    
+    // FAQ
+    'faq.title': 'Preguntas Frecuentes',
+    'faq.subtitle': 'Todo lo que necesitas saber sobre trabajar con NUXIA.',
+    
+    // Timeline
+    'timeline.title': 'Cómo Trabajamos',
+    'timeline.subtitle': 'Nuestro proceso probado para entregar resultados excepcionales.',
+    'timeline.discovery': 'Descubrimiento',
+    'timeline.prototype': 'Prototipo',
+    'timeline.development': 'Desarrollo',
+    'timeline.launch': 'Lanzamiento',
+    'timeline.support': 'Soporte',
+    
+    // Testimonials
+    'testimonials.title': 'Lo que dicen nuestros clientes',
+    'testimonials.subtitle': 'Comentarios reales de empresas a las que hemos ayudado a crecer.',
+    
+    // Team
+    'team.title': 'Conoce al Equipo',
+    'team.subtitle': 'Los expertos detrás de tu próximo éxito digital.',
+    
+    // Newsletter
+    'newsletter.title': 'Mantente Actualizado',
+    'newsletter.subtitle': 'Recibe insights de UX y casos de estudio mensualmente.',
+    'newsletter.email': 'Tu dirección de email',
+    'newsletter.cta': 'Suscribirse',
+    
     // How We Work
     'how.title': 'Cómo Trabajamos',
     'how.research': 'Investigación',
@@ -157,9 +244,14 @@ const translations = {
     'contact.nda': 'Me gustaría firmar un NDA antes de discutir detalles del proyecto',
     'contact.submit': 'Enviar Brief →',
     'contact.note': 'Poppins para títulos · Lato para texto',
+    'contact.whatsapp': 'WhatsApp',
+    'contact.linkedin': 'LinkedIn',
+    'contact.email.direct': 'hello@nuxia.design',
     
     // Footer
     'footer.copyright': '© 2024 NUXIA · Design, AI & Dev',
+    'footer.privacy': 'Política de Privacidad',
+    'footer.terms': 'Términos de Servicio',
   }
 };
 

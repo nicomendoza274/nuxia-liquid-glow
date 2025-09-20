@@ -94,6 +94,13 @@ const PortfolioSection = () => {
               className="glass-3d glass-3d-hover group cursor-pointer relative overflow-hidden tilt-hover depth-shadow-hover"
               variants={itemVariants}
             >
+              {/* Image Placeholder */}
+              <div className="w-full h-48 bg-gradient-to-br from-neon-sky/20 to-aqua-pulse/20 rounded-t-2xl glass flex items-center justify-center">
+                <span className="text-sm font-poppins font-medium text-neon-sky">
+                  Project Image
+                </span>
+              </div>
+
               {/* Gradient Background that shifts on hover */}
               <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/10 to-magenta-spark/10 opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
               
