@@ -98,7 +98,7 @@ const PricingSection = () => {
 
         <motion.div 
           ref={ref}
-          className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
@@ -106,53 +106,71 @@ const PricingSection = () => {
           {packages.map((pkg, index) => (
             <motion.div
               key={index}
-              className={`glass-3d glass-3d-hover relative overflow-hidden depth-shadow-hover ${
-                pkg.popular ? 'scale-105 border-2 border-neon-sky/50' : ''
-              }`}
+              className="relative"
               variants={itemVariants}
             >
+              {/* Most Popular Badge */}
               {pkg.popular && (
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                  <div className="glass-3d px-4 py-2 rounded-full flex items-center space-x-2">
-                    <Star className="w-4 h-4 text-aqua-pulse fill-current" />
-                    <span className="text-sm font-poppins font-medium text-aqua-pulse">
-                      {t('pricing.professional.badge')}
-                    </span>
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+                  <div className="bg-gradient-to-r from-neon-sky to-aqua-pulse px-4 py-2 rounded-full shadow-lg">
+                    <div className="flex items-center space-x-2">
+                      <Star className="w-4 h-4 text-white fill-current" />
+                      <span className="text-sm font-poppins font-medium text-white">
+                        {t('pricing.professional.badge')}
+                      </span>
+                    </div>
                   </div>
                 </div>
               )}
 
-              <div className="p-8 space-y-6">
-                <div className="text-center space-y-4">
-                  <h3 className="text-2xl font-poppins font-bold text-foreground">
-                    {pkg.title}
-                  </h3>
-                  <div className="text-4xl font-poppins font-bold gradient-text">
-                    {pkg.price}
+              {/* Pricing Card */}
+              <div
+                className={`glass-3d glass-3d-hover relative overflow-hidden depth-shadow-hover min-h-[600px] flex flex-col ${
+                  pkg.popular 
+                    ? 'transform scale-105 shadow-2xl shadow-neon-sky/20 border-2 border-neon-sky/30' 
+                    : 'hover:scale-102 transition-transform duration-300'
+                }`}
+              >
+                {/* Glow effect for popular card */}
+                {pkg.popular && (
+                  <div className="absolute inset-0 bg-gradient-to-br from-neon-sky/10 to-aqua-pulse/10 opacity-50" />
+                )}
+
+                <div className="p-8 flex flex-col flex-1">
+                  {/* Header */}
+                  <div className="text-center space-y-4 mb-8">
+                    <h3 className="text-2xl font-poppins font-bold text-white">
+                      {pkg.title}
+                    </h3>
+                    <div className="text-4xl lg:text-5xl font-poppins font-bold bg-gradient-to-r from-neon-sky to-aqua-pulse bg-clip-text text-transparent">
+                      {pkg.price}
+                    </div>
+                    <p className="text-sm font-lato text-foreground/60 max-w-sm mx-auto">
+                      {pkg.description}
+                    </p>
                   </div>
-                  <p className="text-sm font-lato text-muted-foreground">
-                    {pkg.description}
-                  </p>
+
+                  {/* Features List */}
+                  <ul className="space-y-4 flex-1 mb-8">
+                    {pkg.features.map((feature, i) => (
+                      <li key={i} className="flex items-start space-x-3">
+                        <Check className="w-5 h-5 text-aqua-pulse flex-shrink-0 mt-0.5" strokeWidth={2} />
+                        <span className="text-sm font-lato text-foreground/80 leading-relaxed">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA Button */}
+                  <button
+                    className={`w-full py-4 px-6 rounded-2xl font-poppins font-semibold transition-all duration-300 transform hover:scale-105 ${
+                      pkg.popular 
+                        ? 'bg-gradient-to-r from-neon-sky to-aqua-pulse text-white shadow-lg shadow-neon-sky/25 hover:shadow-xl hover:shadow-neon-sky/30' 
+                        : 'glass-3d border border-neon-sky/30 text-foreground hover:border-neon-sky/60 hover:bg-neon-sky/5'
+                    }`}
+                  >
+                    {t('pricing.cta')}
+                  </button>
                 </div>
-
-                <ul className="space-y-3">
-                  {pkg.features.map((feature, i) => (
-                    <li key={i} className="flex items-center space-x-3">
-                      <Check className="w-5 h-5 text-aqua-pulse flex-shrink-0" strokeWidth={2} />
-                      <span className="text-sm font-lato text-foreground/80">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  className={`w-full glass-3d-hover py-3 px-6 rounded-2xl font-poppins font-medium transition-all duration-300 ${
-                    pkg.popular 
-                      ? 'bg-gradient-to-r from-neon-sky to-aqua-pulse text-deep-space' 
-                      : 'glass border border-neon-sky/30 text-foreground hover:border-neon-sky'
-                  }`}
-                >
-                  {t('pricing.cta')}
-                </button>
               </div>
             </motion.div>
           ))}
